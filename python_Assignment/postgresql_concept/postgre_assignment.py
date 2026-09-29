@@ -1,22 +1,22 @@
 
 # Connecting database assignment with python
-import psycopg2 
-conn= psycopg2.connect(dbname="assignment",
-                    user="postgres",
-                    password="2109",
-                    host="localhost",
-                    port="5433")
+import psycopg2
+import os 
+from dotenv import load_dotenv
+load_dotenv()
+def connect():
+    return psycopg2.connect(dbname=os.getenv("DB_NAME"),
+                        user=os.getenv("DB_USER"),
+                        password=os.getenv("DB_PASS"),
+                        host=os.getenv("DB_HOST"),
+                        port=os.getenv("DB_PORT"))
+conn= connect()
 cursor=conn.cursor()
 
 # Creating Table demo
 
 def create():
-    import psycopg2 
-    conn= psycopg2.connect(dbname="assignment",
-                        user="postgres",
-                        password="2109",
-                        host="localhost",
-                        port="5433")
+    conn= connect()
     cursor=conn.cursor()
     cursor.execute('''CREATE TABLE demo(Name text,age int,id int);''')
     print(" Table Successfully Created")
@@ -28,12 +28,7 @@ def create():
 
 # Inserting value in table demo
 def insert():
-    import psycopg2 
-    conn= psycopg2.connect(dbname="assignment",
-                        user="postgres",
-                        password="2109",
-                        host="localhost",
-                        port="5433")
+    conn= connect()
     cursor=conn.cursor()
     cursor.execute('''INSERT INTO demo(Name,age,id) VALUES('jay',22,1);''')
     print("Data Successfully Inserted")
@@ -44,12 +39,7 @@ insert()
 
 # Inserting user input in table demo  
 def insert_input():
-    import psycopg2 
-    conn= psycopg2.connect(dbname="assignment",
-                        user="postgres",
-                        password="2109",
-                        host="localhost",
-                        port="5433")
+    conn= connect()
     cursor=conn.cursor()
     Name= input("Enter name: ")
     age= int(input("Enter age: "))
@@ -63,12 +53,7 @@ def insert_input():
 insert_input()
 
 def extract():
-    import psycopg2 
-    conn= psycopg2.connect(dbname="assignment",
-                        user="postgres",
-                        password="2109",
-                        host="localhost",
-                        port="5433")
+    conn= connect()
     cursor=conn.cursor()
     # using SELECT to extract all data
     cursor.execute('''SELECT * FROM demo;''')
