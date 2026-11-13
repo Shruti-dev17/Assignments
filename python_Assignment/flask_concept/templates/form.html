@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Template for Registration Form -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h1 style="color:red;">Registration form</h1>
+    <form method="POST">
+        {{form.hidden_tag()}}
+{{form.name.label}}
+{{form.name(placeholder=" Enter Name") }}<br><br>
+{{form.city.label}}
+{{form.city(placeholder=" Enter City")}}<br><br>
+{{form.phone.label}}
+{{form.phone(placeholder="Enter phone number")}}<br><br>
+{{form.submit}}
+    </form>
+</body>
+</html>
